@@ -64,45 +64,47 @@ UNIBECAS está dirigido principalmente a:
 
 El frontend está organizado bajo una arquitectura modular dentro de la carpeta frontend/:
 
+```text
 frontend/
-├── public/                 # Archivos públicos estáticos
-├── src/                    # Código fuente principal de la aplicación
-│   ├── assets/             # Recursos estáticos (fuentes, imágenes e íconos en formato img)
+├── public/                   # Archivos públicos estáticos
+├── src/                      # Código fuente principal de la aplicación
+│   ├── assets/               # Recursos estáticos (fuentes, imágenes e íconos en formato img)
 │   │   ├── fonts/
 │   │   ├── icons/
 │   │   └── images/
-│   ├── becas/              # Módulo específico para la gestión y vista de becas
+│   ├── becas/                # Módulo específico para la gestión y vista de becas
 │   │   ├── components/
 │   │   └── layout/
-│   ├── components/         # Componentes globales y reutilizables en toda la app
+│   ├── components/           # Componentes globales y reutilizables en toda la app
 │   │   ├── becaCard/
 │   │   ├── becaDetails/
 │   │   ├── error/
 │   │   ├── icons/
 │   │   ├── input/
 │   │   └── panelAccesible/
-│   ├── context/            # Manejo de estado global con Context API
-│   │   └── BecaContext.jsx # Contexto para compartir datos de becas
-│   ├── home/               # Módulo de la página principal (Landing Page)
+│   ├── context/              # Manejo de estado global con Context API
+│   │   └── BecaContext.jsx   # Contexto para compartir datos de becas
+│   ├── home/                 # Módulo de la página principal (Landing Page)
 │   │   ├── components/
 │   │   ├── layout/
-│   │   └── data.js         # Datos mockeados para informacion sobre becas
-│   ├── hooks/              # Hooks personalizados
-│   │   └── useFetch.jsx    # Hook reutilizable para realizar peticiones HTTP GET a las APIs
-|   ├── programas/          # Módulo específico para la gestión y vista de programas
-|   |   ├── components/
-|   |   ├── layout/
-│   ├── skeletons/          # Pantallas de carga
+│   │   └── data.js           # Datos mockeados para información sobre becas
+│   ├── hooks/                # Hooks personalizados
+│   │   └── useFetch.jsx      # Hook reutilizable para realizar peticiones HTTP GET a las APIs
+│   ├── programas/            # Módulo específico para la gestión y vista de programas
+│   │   ├── components/
+│   │   └── layout/
+│   ├── skeletons/            # Pantallas de carga
 │   │   ├── BecaCardSkeleton.jsx
 │   │   └── BecaDetailsSkeleton.jsx
-│   ├── App.css 
+│   ├── App.css
 │   ├── App.jsx
 │   ├── index.css
 │   ├── main.jsx
-│   └── Router.jsx          # Configuración de rutas y navegación de la aplicación
+│   └── Router.jsx            # Configuración de rutas y navegación de la aplicación
 ├── .gitignore
 ├── eslint.config.js
 └── index.html
+```
 
 ---
 
