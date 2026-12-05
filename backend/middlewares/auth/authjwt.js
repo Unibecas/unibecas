@@ -25,15 +25,13 @@ export async function infoPublicaCheck(token, ip) {
           console.log(clgInfo + ` - Info: ${error.message}`)
         } else if (error.message === 'invalid signature') {
           console.log(clgInfo + ` - Info: ${error.message}` + ` - IP: ${ip}`)
-        } else if (error.message === 'jwt must be provided') {
-          console.log(clgInfo + ` - Info: ${error.message}` + ` - IP: ${ip}`)
         } else {
           console.log(clgInfo + ` - NO OBSERVADO - Info: ${error.message}`)
         }
       } else if (error instanceof jwt.TokenExpiredError) {
         console.log(clgInfo + `- Token expirado`)
       }
-      console.log(`Se devolvio false de error`)
+
       return false
     }
 }

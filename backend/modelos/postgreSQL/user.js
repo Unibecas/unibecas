@@ -21,7 +21,7 @@ export class UserInfo {
     const usuario = await pool.query(querystmt, params)
     const hasMore = usuario.rows.length > limit
 
-    return id ? usuario.rows[0] : {
+    return id ? usuario.rows.length > 0 ? usuario.rows[0] : false : {
       datos: hasMore ? usuario.rows.slice(0, limit) : usuario.rows,
             meta: {
                 limit: limit,

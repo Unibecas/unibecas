@@ -1,7 +1,5 @@
 //@ts-nocheck
 import jwt from "jsonwebtoken"
-// No se pueden importar directamente del paquete los errores, se tienen que citar, 
-// ya que jsonwebtoken es una libreria de CommonJS
 
 export const jwtErr = (err, req, res, next) => {
   console.log(`Error JWT: ${err.name} - Detalles: ${err.message}`)

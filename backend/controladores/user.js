@@ -27,13 +27,13 @@ export class UserCont {
     const flag = await UserInfo.userUpdate({ email, estado, descripcion: descripcion === '' ? null : descripcion, id: id.data?.id ?? req.info.id })
 
     if (!flag) {
-      return res.status(400).json({
-        error: 'No se puede actualizar los datos de el usuario en este momento.'
+      return res.status(404).json({
+        error: 'No se puede actualizar - Usuario incorrecto o campos incorrectos y/o faltantes'
       })
     }
 
     return res.status(200).json({
-      message: `Usuario ID: ${req.params.id} actualizado con éxito (refresh)`
+      message: `Usuario ID: ${id} actualizado con éxito (refresh)`
     })
   }
 
@@ -87,7 +87,11 @@ export class UserAdminCont {
     const paginacion = validacionPaginacion(req.query)
     const { limit, offset } = paginacion.data
     const usuario = await UserInfo.user({ id: id ?? false, limit: limit, offset: offset, admin: true })
-    return res.status(200).json(usuario)
+
+    return id && usuario === false ? res.status(404).json({
+      error: 'Usuario inexistente'
+    }) : 
+    res.status(200).json(usuario)
   }
 
   static async userSuper(req, res) {
