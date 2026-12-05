@@ -33,7 +33,7 @@ export class UserCont {
     }
 
     return res.status(200).json({
-      message: `Usuario ID: ${id} actualizado con éxito (refresh)`
+      message: `Usuario ID: ${id.data?.id ? id.data.id : id} actualizado con éxito (refresh)`
     })
   }
 

@@ -20,18 +20,19 @@ export async function infoPublicaCheck(token, ip) {
 
       } catch (error) {
         const clgInfo = `[Error JWT - ${horaActual()}] - Información publica servida parcialmente`
-        if (error instanceof jwt.JsonWebTokenError) {
-        if (error.message === 'jwt malformed') {
-          console.log(clgInfo + ` - Info: ${error.message}`)
-        } else if (error.message === 'invalid signature') {
-          console.log(clgInfo + ` - Info: ${error.message}` + ` - IP: ${ip}`)
+        if (error instanceof jwt.TokenExpiredError) {
+        console.log(clgInfo + ` - Token expirado`)
+        } else if (error instanceof jwt.JsonWebTokenError) {
+          if (error.message === 'jwt malformed') {
+            console.log(clgInfo + ` - Info: ${error.message}`)
+          } else if (error.message === 'invalid signature') {
+            console.log(clgInfo + ` - Info: ${error.message}` + ` - IP: ${ip}`)
+          } else {
+            console.log(clgInfo + ` - NO OBSERVADO - Info: ${error.message}`)
+          }
         } else {
-          console.log(clgInfo + ` - NO OBSERVADO - Info: ${error.message}`)
+          console.log(`[Error DB - ${horaActual()}] - Falló la comprobación de sesión opcional - Info: ${error.message}`)
         }
-      } else if (error instanceof jwt.TokenExpiredError) {
-        console.log(clgInfo + `- Token expirado`)
-      }
-
       return false
     }
 }
