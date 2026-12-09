@@ -76,6 +76,17 @@
   color: #6c757d;
 }
 
+.beca-details .descripcion {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.beca-details .descripcion h2 {
+  margin: 0;
+  text-align: start;
+}
+
 .beca-details-contenido section .contenedor-nombre-beca {
   display: flex;
   align-items: center;
@@ -131,6 +142,17 @@
   font-size: 1.1rem;
   font-weight: bold;
   color: var(--color-terciario);
+}
+
+.mensaje-sesion {
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mensaje-sesion span {
+  color: var(--texto-secundario);
 }
 
 @media (max-width: 550px) {
