@@ -5,16 +5,19 @@ import App from "./App.jsx";
 import { BrowserRouter } from "react-router-dom";
 
 import { BecaProvider } from "./context/BecaContext.jsx";
+import { ProgramaProvider } from "./context/ProgramaContext.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
-      <AuthProvider>
-        <BecaProvider>
-          <App />
-        </BecaProvider>
-      </AuthProvider>
+      <BecaProvider>
+        <ProgramaProvider>
+          <AuthProvider>
+            <App />
+          </AuthProvider>
+        </ProgramaProvider>
+      </BecaProvider>
     </BrowserRouter>
   </StrictMode>,
 );

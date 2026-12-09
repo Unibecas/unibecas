@@ -25,6 +25,8 @@ import { Retry } from "../../../components/icons/home/Retry";
 import { toast } from "sonner";
 import Spinner from "../../../components/spinner/Spinner";
 
+import { NIVELES } from "../../../programas/niveles";
+
 const Header = () => {
   const [estaAbierto, setEstaAbierto] = useState(false);
   const [menuAbierto, setMenuAbierto] = useState(false);
@@ -59,6 +61,13 @@ const Header = () => {
 
   const [mostrarBecas, setMostrarBecas] = useState(false);
   const [cerrarSesion, setCerrarSesion] = useState(false);
+
+  const [mostrarProgramas, setMostrarProgramas] = useState(false);
+
+  const toggleProgramas = () => {
+    setMostrarBecas(false);
+    setMostrarProgramas(!mostrarProgramas);
+  };
 
   const { data, fetchData, loading, error } = useContext(BecaContext);
   const { loadingLogin, estaAutenticado, login, register, logout } =
@@ -298,7 +307,7 @@ const Header = () => {
 
             <ul>
               <li onClick={() => setMenuAbierto(false)}>
-                <Link>Programas</Link>
+                <Link to="/programas">Programas</Link>
               </li>
               <li onClick={() => setMenuAbierto(false)}>
                 <Link to="/becas">Becas</Link>
@@ -310,15 +319,41 @@ const Header = () => {
 
       <nav>
         <ul>
-          <li>
-            <span>Programas</span>
-            <ArrowDawn />
-          </li>
+          <div className="contenedor-becas">
+            <li onClick={toggleProgramas}>
+              <span>Programas</span>
+              <ArrowDawn />
+            </li>
+            {mostrarProgramas && (
+              <div className="becas programa">
+                {NIVELES.map((nivel) => (
+                  <Link
+                    key={nivel}
+                    to={`/programas?nform=${encodeURIComponent(nivel)}`}
+                    className="beca"
+                    onClick={() => setMostrarProgramas(false)}
+                  >
+                    {nivel}
+                  </Link>
+                ))}
+                <Link
+                  to="/programas"
+                  className="ver-becas"
+                  onClick={() => setMostrarProgramas(false)}
+                >
+                  <span>Ver todos</span>
+                  <ArrowUpRight />
+                </Link>
+              </div>
+            )}
+          </div>
+
           <div className="contenedor-becas">
             <li
-              onClick={() =>
-                setMostrarBecas(mostrarBecas === true ? false : true)
-              }
+              onClick={() => {
+                setMostrarProgramas(false);
+                setMostrarBecas(!mostrarBecas);
+              }}
             >
               <span>Becas</span>
               <ArrowDawn />

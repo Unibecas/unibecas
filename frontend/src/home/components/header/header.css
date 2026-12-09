@@ -324,6 +324,10 @@ header a {
   border-radius: 4px;
 }
 
+.contenedor-becas .programa {
+  transform: translateX(-33%);
+}
+
 .contenedor-becas .becas .beca:hover {
   background-color: var(--hover-azul);
 }
