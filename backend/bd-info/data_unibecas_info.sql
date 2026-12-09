@@ -2,12 +2,12 @@
 -- PostgreSQL database dump
 --
 
-\restrict fKjFdhedYOGSAxrJ6Q2dVmXXxbKVM6DNUYAIGax16o5irsmh4AscFuvCOGk1BM9
+\restrict DvhmEJMtencwf1UuzRGg12S25d1viGVpeQncGgGDFx9hjZd8lvgUBarF2ifpqch
 
 -- Dumped from database version 18.6
 -- Dumped by pg_dump version 18.6
 
--- Started on 2026-11-14 19:55:32
+-- Started on 2026-12-09 16:23:27
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -112,7 +112,6 @@ COPY public.becas (id_beca, nombre_beca, fecha_creacion_sys, vigencia_programa, 
 --
 
 COPY public.carreras (id_carrera, codigo_snies_programa, nombre_programa, titulo_otorgado, nivel_formacion, numero_semestres, creditos_totales, periodicidad_admision, id_universidad_fk, tipo_acreditacion) FROM stdin;
-1153	104396	INGENIERÍA DE SISTEMAS	INGENIERO DE SISTEMAS	Pregrado Universitario	10	155	Semestral	39	Registro Calificado
 1154	108559	INGENIERÍA INDUSTRIAL	INGENIERO INDUSTRIAL	Pregrado Universitario	10	172	Semestral	39	Registro Calificado
 1155	117816	Especialización en Prospectiva Estratégica	Especialista en Prospectiva Estratégica	Especialización	2	28	Semestral	39	Registro Calificado
 1156	117909	Especialización en Contratación Estatal	Especialista en Contratación Estatal	Especialización	2	28	Semestral	39	Registro Calificado
@@ -1566,11 +1565,11 @@ SELECT pg_catalog.setval('public.entidades_id_entidad_seq', 47, true);
 SELECT pg_catalog.setval('public.universidades_id_universidad_seq', 49, true);
 
 
--- Completed on 2026-11-14 19:55:37
+-- Completed on 2026-12-09 16:23:27
 
 --
 -- PostgreSQL database dump complete
 --
 
-\unrestrict fKjFdhedYOGSAxrJ6Q2dVmXXxbKVM6DNUYAIGax16o5irsmh4AscFuvCOGk1BM9
+\unrestrict DvhmEJMtencwf1UuzRGg12S25d1viGVpeQncGgGDFx9hjZd8lvgUBarF2ifpqch
 
