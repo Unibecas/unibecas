@@ -3,6 +3,7 @@ import { actualizarBody, validarBody, validacionPaginacion } from "../esquemas/e
 import { horaActual } from "../utils/funciones/funciones.js"
 import { UserInfo } from "../modelos/postgreSQL/user.js"
 import { GenToken } from "../utils/funciones/genToken.js"
+import { cookieConfig } from "../utils/config.js"
 
 // USUARIO
 
@@ -58,9 +59,7 @@ export class UserCont {
 
     return cerrarSesiones === true ? 
     res.status(200)
-    .cookie('access_token', newToken, {
-      httpOnly: true
-    })
+    .cookie('access_token', newToken, cookieConfig)
     .json({
       message: 'La contraseña ha sido actualizada con éxito - Las sesiones han sido cerradas en todos los dispositivos'
     }) 

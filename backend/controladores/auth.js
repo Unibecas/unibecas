@@ -2,6 +2,7 @@
 import { AuthInfo } from '../modelos/postgreSQL/auth.js'
 import { validarBody } from '../esquemas/esquemas.js'
 import { GenToken } from '../utils/funciones/genToken.js'
+import { cookieConfig } from '../utils/config.js'
 
 export class AuthControl {
   static async userRegisterCont(req, res) {
@@ -39,13 +40,11 @@ export class AuthControl {
     })
 
     return res.status(200)
-    .cookie('access_token', token, {
-      httpOnly: true
-      // para no hacer que sea accesible la cookie en js con document.cookie desde el cliente
-      // secure: true hacer que funcione solo en https
-      // sameSite: lax o strict para hacer que funcione en un solo dominio
-      // maxAge: expiracion de la cookie pero con la del jwt esta mas q bien
-    })
+    .cookie('access_token', token, cookieConfig)
+    // para no hacer que sea accesible la cookie en js con document.cookie desde el cliente
+    // secure: true hacer que funcione solo en https
+    // sameSite: lax o strict para hacer que funcione en un solo dominio
+    // maxAge: expiracion de la cookie pero con la del jwt esta mas q bien
     .json({
       message: 'Usuario logueado con exito',
       info: {
@@ -57,9 +56,7 @@ export class AuthControl {
   }
 
   static async userLogoutCont(req, res) {
-    res.clearCookie('access_token', {
-      httpOnly: true
-    })
+    res.clearCookie('access_token', cookieConfig)
     res.status(200)
     // .redirect('http://localhost:5173') para hacer la redireccion, sustituye la respuesta de json,
     //  haciendo que el cliente redirija automaticamente a la pagina del home
