@@ -1,12 +1,21 @@
 .beca-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   width: 100%;
+  max-width: 1400px;
   gap: 20px;
-  place-items: center;
 }
 
-.beca-list .link-beca-card article {
-  max-width: 450px;
-  min-width: 290px;
+.beca-list .link-beca-card {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  min-width: 0;
+  flex: 1 1 280px;
+  text-decoration: none;
+}
+
+.beca-list .becaCard {
+  width: 100%;
+  min-width: 0;
 }
