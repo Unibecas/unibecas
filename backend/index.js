@@ -31,6 +31,7 @@ import { jwtErr } from './middlewares/jwtErr.js'
 import { horaActual } from './utils/funciones/funciones.js'
 
 const app = express()
+// app.set("trust proxy", 1) // estás detrás de Cloudflare
 app.disable('x-powered-by')
 app.use(corsMiddleware())
 
