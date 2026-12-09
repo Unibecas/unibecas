@@ -15,9 +15,13 @@ import BecaDetailsSkeleton from "../../skeletons/BecaDetailsSkeleton";
 import { ArrowUpRight } from "../icons/home/ArrowUpRight";
 
 import Error from "../error/Error";
+import { useContext } from "react";
+import { AuthContext } from "../../context/AuthContext";
+import { Candado } from "../icons/home/Candado";
 
 const BecaDetails = () => {
   const { data, loading, error, fetchData } = useFetch();
+  const { estaAutenticado } = useContext(AuthContext);
 
   const { id } = useParams();
 
@@ -28,6 +32,8 @@ const BecaDetails = () => {
   useEffect(() => {
     reintentar();
   }, [id]);
+
+  console.log(data);
 
   const clase = data?.INFO?.estado === "Activa" ? "activa" : "vencida";
 
@@ -64,20 +70,39 @@ const BecaDetails = () => {
 
                 <p className="cobertura">{data?.INFO?.cobertura}</p>
 
-                <p>{data?.INFO?.descripcion}</p>
+                <div className="descripcion">
+                  <h2>Descripción</h2>
+                  <p>{data?.INFO?.descripcion}</p>
+                </div>
 
-                <h2 className="como-aplicar">¿Como aplicar?</h2>
-                <p>{data?.INFO?.aplicar}</p>
+                <div>
+                  {estaAutenticado ? (
+                    <>
+                      <h2 className="como-aplicar">¿Como aplicar?</h2>
+                      <p>{data?.INFO?.aplicar}</p>
 
-                <div className="contenedor-link">
-                  <a
-                    href={data?.INFO?.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Aplica aquí
-                  </a>
-                  <ArrowUpRight width="23px" heigth="23" />
+                      <div className="contenedor-link">
+                        <a
+                          href={data?.INFO?.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Aplica aquí
+                        </a>
+                        <ArrowUpRight width="23px" heigth="23" />
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div className="mensaje-sesion">
+                        <Candado />
+                        <span>
+                          Debes iniciar sesión para acceder al enlace y aplicar
+                          a esta beca.
+                        </span>
+                      </div>
+                    </>
+                  )}
                 </div>
               </>
             )}
