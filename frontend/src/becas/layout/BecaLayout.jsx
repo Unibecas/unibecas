@@ -38,6 +38,8 @@ const BecaLayout = () => {
   const nombreInicial = searchParams.get("schsp") || "";
   const modalidadInicial = searchParams.get("fmod") || "";
 
+  const [modalidad, setModalidad] = useState(modalidadInicial);
+
   const [nombreBeca, setNombreBeca] = useState(nombreInicial);
 
   const [busqueda, setBusqueda] = useState(nombreInicial);
@@ -49,8 +51,7 @@ const BecaLayout = () => {
       .toLowerCase()
       .includes(busqueda.toLowerCase().trim());
 
-    const coincideModalidad =
-      !modalidadInicial || beca.modalidad === modalidadInicial;
+    const coincideModalidad = !modalidad || beca.modalidad === modalidad;
 
     return coincideNombre && coincideModalidad;
   });
@@ -88,7 +89,8 @@ const BecaLayout = () => {
   };
 
   // Mostrar los filtros de modalidad, universidad y estado
-  const toggleFiltroModalidad = () => {
+  const toggleFiltroModalidad = (modalidadSeleccionada) => {
+    setModalidad(modalidadSeleccionada);
     setMostrarFiltroUniversidad(false);
     setMostrarFiltroEstado(false);
     setMostrarFiltroModalidad(!mostrarFiltroModalidad);
@@ -139,7 +141,11 @@ const BecaLayout = () => {
               </button>
             </div>
             <div className="filtro-botones">
-              <button onClick={toggleFiltroModalidad}>
+              <button
+                onClick={() =>
+                  setMostrarFiltroModalidad(!mostrarFiltroModalidad)
+                }
+              >
                 <Medalla />
                 <span>Modalidad</span>
               </button>
@@ -156,13 +162,25 @@ const BecaLayout = () => {
           <div className="tipos-de-filtros">
             {mostrarFiltroModalidad && (
               <div>
-                <button>Todas</button>
-                <button>Pregrado</button>
-                <button>Postgrado</button>
-                <button>Tecnologica</button>
-                <button>Tecnica</button>
-                <button>Especialidad</button>
-                <button>Doctorado</button>
+                <button onClick={() => toggleFiltroModalidad("")}>Todas</button>
+                <button onClick={() => toggleFiltroModalidad("Pregrado")}>
+                  Pregrado
+                </button>
+                <button onClick={() => toggleFiltroModalidad("Postgrado")}>
+                  Postgrado
+                </button>
+                <button onClick={() => toggleFiltroModalidad("Tecnologica")}>
+                  Tecnologica
+                </button>
+                <button onClick={() => toggleFiltroModalidad("Tecnica")}>
+                  Tecnica
+                </button>
+                <button onClick={() => toggleFiltroModalidad("Especialidad")}>
+                  Especialidad
+                </button>
+                <button onClick={() => toggleFiltroModalidad("Doctorado")}>
+                  Doctorado
+                </button>
               </div>
             )}
 
@@ -191,7 +209,7 @@ const BecaLayout = () => {
             ))
           ) : (
             <>
-              <h1>{data?.datos.length} becas encontrada</h1>
+              <h1>Total de becas: {becas.length}</h1>
               <div className="contenedor-botones-ordenar">
                 <span>Ordenar por:</span>
                 <div>
@@ -225,7 +243,13 @@ const BecaLayout = () => {
             </>
           )}
         </div>
-        <BecaList becas={becasOrdenadas} />
+        {becasOrdenadas.length > 0 ? (
+          <BecaList becas={becasOrdenadas} />
+        ) : (
+          <p style={{ color: "var(--texto-secundario)", marginTop: "30px" }}>
+            No se encontraron resultados
+          </p>
+        )}
       </main>
 
       <PanelAccesible />
