@@ -61,8 +61,12 @@ export const AuthProvider = ({ children }) => {
     ) {
       return "Debe de contener un caracter especial (!@#$%^&*)";
     }
-    if (error.includes("Ya existe un registro con los mismos datos únicos")) {
-      return "Este usuario y correo ya está registrado";
+    if (
+      error.includes(
+        "Error al registrar: Ya existe un registro con los mismos datos únicos",
+      )
+    ) {
+      return "Este usuario o correo ya está registrado";
     } else {
       return "Ha ocurrido un error al registrarse";
     }
