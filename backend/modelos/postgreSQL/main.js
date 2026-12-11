@@ -36,7 +36,7 @@ export class BecasInfo {
         const params = []
         let querystmt = `
         SELECT 
-        ${token ? columnas : columnas.replaceAll(" b.informacion_aplicar AS aplicar,", "")} 
+        ${token ? columnas : columnas.replaceAll(" b.informacion_aplicar AS aplicar,", "").replaceAll(", b.url_informacion AS url", "")} 
         FROM becas AS b 
         LEFT JOIN universidades AS u 
             ON b.id_universidad_acceso = u.id_universidad 

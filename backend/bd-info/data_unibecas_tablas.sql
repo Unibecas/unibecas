@@ -2,12 +2,12 @@
 -- PostgreSQL database dump
 --
 
-\restrict 4USbW2rtILdJ77at6eJoYzjKsyJc4cuNC90QViP6hnxU03XQacNBhMmp5G5YTEn
+\restrict XrEgYqKfjBSL2c8LUSDjECG4yLbvdPMCU1pyeeS1DcJG9sAdDtRe4iZIOq8FrJa
 
 -- Dumped from database version 18.6
 -- Dumped by pg_dump version 18.6
 
--- Started on 2026-11-27 15:31:58
+-- Started on 2026-12-09 16:21:53
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -391,11 +391,11 @@ ALTER TABLE ONLY public.becas
     ADD CONSTRAINT proveedor_beca_fk FOREIGN KEY (proveedor_beca) REFERENCES public.entidades(id_entidad);
 
 
--- Completed on 2026-11-27 15:32:00
+-- Completed on 2026-12-09 16:21:54
 
 --
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 4USbW2rtILdJ77at6eJoYzjKsyJc4cuNC90QViP6hnxU03XQacNBhMmp5G5YTEn
+\unrestrict XrEgYqKfjBSL2c8LUSDjECG4yLbvdPMCU1pyeeS1DcJG9sAdDtRe4iZIOq8FrJa
 
