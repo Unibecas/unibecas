@@ -31,9 +31,7 @@ const BecaDetails = () => {
 
   useEffect(() => {
     reintentar();
-  }, [id]);
-
-  console.log(data);
+  }, [id, estaAutenticado]);
 
   const clase = data?.INFO?.estado === "Activa" ? "activa" : "vencida";
 
