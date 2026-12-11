@@ -70,8 +70,14 @@ const Header = () => {
   };
 
   const { data, fetchData, loading, error } = useContext(BecaContext);
-  const { loadingLogin, estaAutenticado, login, register, logout } =
-    useContext(AuthContext);
+  const {
+    loadingLogin,
+    estaAutenticado,
+    login,
+    register,
+    logout,
+    verificarAutenticacion,
+  } = useContext(AuthContext);
 
   const becas = data?.datos ?? [];
 
@@ -266,6 +272,12 @@ const Header = () => {
     }
   }, [mostrarModal, estaAbierto]);
 
+  useEffect(() => {
+    if (!estaAutenticado) {
+      verificarAutenticacion();
+    }
+  }, [estaAutenticado]);
+
   return (
     <header>
       <Link to="/" className="link-home">
@@ -401,7 +413,14 @@ const Header = () => {
       </nav>
 
       <div className="contenedor-registrarme">
-        {!estaAutenticado ? (
+        {loadingLogin ? (
+          <Skeleton
+            width={140}
+            height={32}
+            borderRadius={4}
+            baseColor="var(--skeleton-background)"
+          />
+        ) : !estaAutenticado ? (
           <button
             onClick={() => setEstaAbierto(!estaAbierto)}
             className="btn-registrarme"
