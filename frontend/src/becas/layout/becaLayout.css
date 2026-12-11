@@ -15,7 +15,9 @@
   justify-content: space-between;
   align-items: center;
   gap: 15px;
+  flex-wrap: wrap;
   margin-top: 153px;
+  max-width: 1350px;
 }
 
 .beca-layout .ordenar h1 {
@@ -29,6 +31,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  flex-wrap: wrap;
   gap: 14px;
 }
 
@@ -69,6 +72,25 @@
 .beca-layout .ordenar .contenedor-botones-ordenar div button:hover svg path {
   color: #000;
   fill: #000;
+}
+
+html.darkmode
+  .beca-layout
+  .ordenar
+  .contenedor-botones-ordenar
+  div
+  button:hover
+  span,
+html.darkmode
+  .beca-layout
+  .ordenar
+  .contenedor-botones-ordenar
+  div
+  button:hover
+  svg
+  path {
+  color: #fff;
+  fill: #fff;
 }
 
 .beca-layout .ordenar .contenedor-botones-ordenar div button svg {

@@ -123,7 +123,7 @@ const Header = () => {
         setEmail("");
         setContrasenna("");
       } else {
-        toast.error("Error al registrar usuario");
+        toast.error("Error al iniciar sesión después del registro");
       }
     } else {
       toast.error("Error al registrar usuario");
@@ -191,7 +191,7 @@ const Header = () => {
       setContrasennaLogin("");
       return;
     } else {
-      toast.error("Credenciales incorrectas");
+      toast.error(result.error);
     }
   };
 

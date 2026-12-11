@@ -381,9 +381,7 @@ h2 {
 }
 
 .link-beca-card {
-  flex-shrink: 0;
   text-decoration: none;
-  min-width: 0;
 }
 
 .carrusel-becas-imagenes {
