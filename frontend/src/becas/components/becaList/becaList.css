@@ -8,14 +8,13 @@
 
 .beca-list .link-beca-card {
   display: block;
-  width: 100%;
-  max-width: 320px;
-  min-width: 0;
+  max-width: 400px;
   flex: 1 1 280px;
+  min-width: 250px;
   text-decoration: none;
 }
 
 .beca-list .becaCard {
   width: 100%;
-  min-width: 0;
+  height: 354px;
 }

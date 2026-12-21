@@ -243,7 +243,7 @@ const BecaLayout = () => {
             </>
           )}
         </div>
-        {becasOrdenadas.length > 0 ? (
+        {becasOrdenadas.length > 0 && !loading ? (
           <BecaList becas={becasOrdenadas} />
         ) : (
           <p style={{ color: "var(--texto-secundario)", marginTop: "30px" }}>

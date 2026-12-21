@@ -146,6 +146,30 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const verificarAutenticacion = async () => {
+    try {
+      const response = await fetch("https://unibecas.onrender.com/user/me", {
+        method: "GET",
+        headers: {
+          Origin: "http://localhost:5173",
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+      });
+
+      const data = await response.json();
+
+      if (!data.error) {
+        setEstaAutenticado(true);
+      } else {
+        setEstaAutenticado(false);
+      }
+    } catch (error) {
+      console.error("Error al verificar autenticación:", error);
+      setEstaAutenticado(false);
+    }
+  };
+
   return (
     <AuthContext.Provider
       value={{
@@ -156,6 +180,7 @@ export const AuthProvider = ({ children }) => {
         login,
         register,
         logout,
+        verificarAutenticacion,
       }}
     >
       {children}

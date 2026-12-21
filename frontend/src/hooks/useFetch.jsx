@@ -10,7 +10,13 @@ function useFetch() {
       setError(null);
       setLoading(true);
 
-      const response = await fetch(url);
+      const response = await fetch(url, {
+        credentials: "include",
+        headers: {
+          Origin: "http://localhost:5173",
+          "Content-Type": "application/json",
+        },
+      });
 
       if (!response.ok) throw new Error(`Error HTTP: ${response.status}`);
 
