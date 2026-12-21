@@ -35,6 +35,10 @@ export class rateLimiter {
   }
 
   static loginConfig() {
+<<<<<<< HEAD
     return limiter(15, 10, undefined, undefined, true)
+=======
+    return limiter(15, 10, false, true)
+>>>>>>> d187c995a971167036ea51d8e9aeb65fbf66b608
   }
 }
