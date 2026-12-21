@@ -42,7 +42,7 @@
 }
 
 .beca-details-contenido section {
-  margin-top: 36px;
+  margin: 40px 0 80px 0;
 }
 
 .beca-details-contenido section .universidad {
@@ -74,6 +74,17 @@
 
 .beca-details-contenido section .modalidad {
   color: #6c757d;
+}
+
+.beca-details .descripcion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.beca-details .descripcion h2 {
+  margin: 0;
+  text-align: start;
 }
 
 .beca-details-contenido section .contenedor-nombre-beca {
@@ -116,7 +127,7 @@
 
 .beca-details-contenido section .como-aplicar {
   text-align: start;
-  margin: 48px 0 22px 0;
+  margin: 48px 0 12px 0;
 }
 
 .beca-details .contenedor-link {
@@ -128,9 +139,20 @@
 }
 
 .beca-details .contenedor-link a {
-  font-size: 1.1rem;
-  font-weight: bold;
+  font-size: 1.2rem;
+  font-weight: 600;
   color: var(--color-terciario);
+}
+
+.mensaje-sesion {
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mensaje-sesion span {
+  color: var(--texto-secundario);
 }
 
 @media (max-width: 550px) {

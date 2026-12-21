@@ -29,10 +29,12 @@ import { jwtErr } from './middlewares/jwtErr.js'
 
 // utils js
 import { horaActual } from './utils/funciones/funciones.js'
+import { rateLimiter } from './middlewares/limitadores.js'
 
 const app = express()
 // app.set("trust proxy", 1) // estás detrás de Cloudflare
 app.disable('x-powered-by')
+app.use(rateLimiter.general())
 app.use(corsMiddleware())
 
 app.use(cabecerasJSON)
