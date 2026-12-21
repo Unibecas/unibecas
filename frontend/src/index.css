@@ -11,7 +11,7 @@
 
   --border: #ccc;
   --hover-azul: #3373ce27;
-  --error: #ff3b4f;
+  --error: #d31a2d;
 
   --skeleton-background: #deebf7;
   --color-subtitulo: #555;
@@ -34,7 +34,7 @@ html {
 :root.darkmode {
   --background: #242a33;
 
-  --color-primario: #e33437;
+  --color-primario: #a5090c;
   --color-secundario: #589dff;
 
   --color-superficie-morada: #7d17dd29;
