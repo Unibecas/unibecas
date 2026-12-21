@@ -2,3 +2,22 @@
   font-family: "AdobeClean";
   src: url("./assets/fonts/AdobeClean-Regular.otf");
 }
+
+/* mantener los textos del toast en negro */
+html.darkmode [data-sonner-toast] {
+  color: #fff !important;
+}
+
+/* mantener los iconos en negro */
+html.darkmode [data-sonner-toast] svg {
+  color: #fff !important;
+  stroke: #000 !important;
+}
+
+html.darkmode [data-sonner-toast] [data-description] {
+  color: #000 !important;
+}
+
+html.darkmode [data-sonner-toast] [data-title] {
+  color: #000 !important;
+}

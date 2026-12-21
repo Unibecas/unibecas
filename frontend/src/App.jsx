@@ -10,7 +10,18 @@ imagen.src = errorImagen;
 function App() {
   return (
     <>
-      <Toaster position="top-right" richColors />
+      <Toaster
+        position="top-right"
+        richColors
+        theme="light"
+        toastOptions={{
+          style: {
+            background: "#fff0f0",
+            color: "#111111",
+            border: "1px solid #f8dada",
+          },
+        }}
+      />
       <Router />
     </>
   );
